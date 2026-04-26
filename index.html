@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediQueue — онлайн-запис до медичного центру</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <a class="logo" href="#home" aria-label="MediQueue home">MediQueue</a>
+    <button class="burger" aria-label="Відкрити меню" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" aria-label="Основна навігація">
+      <a href="#services">Послуги</a>
+      <a href="#doctors">Лікарі</a>
+      <a href="#booking">Запис</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="label">Адаптивний вебзастосунок</p>
+        <h1>Онлайн-запис до медичного центру без черг</h1>
+        <p>Пацієнт обирає послугу, лікаря та вільний час, а система перевіряє доступність слоту й формує запис.</p>
+        <a class="primary-btn" href="#booking">Записатися</a>
+      </div>
+      <div class="hero-card" aria-label="Приклад найближчого вільного слоту">
+        <span>Найближчий слот</span>
+        <strong>Сьогодні, 16:30</strong>
+        <p>Терапевт • каб. 204</p>
+      </div>
+    </section>
+
+    <section id="services" class="section">
+      <h2>Популярні послуги</h2>
+      <div class="grid cards">
+        <article class="card"><h3>Первинна консультація</h3><p>Огляд, збір скарг і рекомендації щодо подальшого лікування.</p></article>
+        <article class="card"><h3>Діагностика</h3><p>Запис на базові аналізи, УЗД та функціональні дослідження.</p></article>
+        <article class="card"><h3>Повторний прийом</h3><p>Контроль результатів лікування і корекція призначень.</p></article>
+      </div>
+    </section>
+
+    <section id="doctors" class="section muted">
+      <h2>Лікарі</h2>
+      <div class="grid doctors">
+        <article class="card doctor"><span>Терапевт</span><h3>Олена Мороз</h3><p>Досвід: 9 років</p></article>
+        <article class="card doctor"><span>Кардіолог</span><h3>Андрій Савчук</h3><p>Досвід: 12 років</p></article>
+        <article class="card doctor"><span>Педіатр</span><h3>Ірина Коваль</h3><p>Досвід: 8 років</p></article>
+      </div>
+    </section>
+
+    <section id="booking" class="section booking">
+      <h2>Форма запису</h2>
+      <form class="booking-form">
+        <label>ПІБ пацієнта<input type="text" placeholder="Ященко Кирило" /></label>
+        <label>Послуга<select><option>Первинна консультація</option><option>Діагностика</option></select></label>
+        <label>Дата<input type="date" /></label>
+        <label>Час<input type="time" /></label>
+        <button type="button">Підтвердити запис</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contacts" class="footer">
+    <p>© 2026 MediQueue. Контакти: support@mediqueue.local</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

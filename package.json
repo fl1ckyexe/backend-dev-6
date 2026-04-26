@@ -1,0 +1,12 @@
+{
+  "name": "mediqueue-lr1",
+  "version": "1.0.0",
+  "description": "ЛР1: адаптивний вебзастосунок та REST API на Express.js",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.3"
+  }
+}
