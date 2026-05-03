@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediQueue LR3 — Auth UI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <div>
+        <p class="eyebrow">Лабораторна робота №3</p>
+        <h1>MediQueue Auth</h1>
+        <p class="subtitle">REST API: реєстрація, авторизація, JWT, ролі, валідація та захищені маршрути</p>
+      </div>
+      <nav class="nav">
+        <a href="#register">Реєстрація</a>
+        <a href="#login">Вхід</a>
+        <a href="#profile">Профіль</a>
+        <a href="#admin">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <section class="panel status-panel">
+      <h2>Стан авторизації</h2>
+      <div class="status-grid">
+        <div>
+          <span class="label">Access token</span>
+          <strong id="accessStatus">немає</strong>
+        </div>
+        <div>
+          <span class="label">Refresh token</span>
+          <strong id="refreshStatus">немає</strong>
+        </div>
+        <div>
+          <span class="label">Поточний користувач</span>
+          <strong id="currentUser">не авторизовано</strong>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="button button--secondary" onclick="checkApi()">Перевірити API</button>
+        <button class="button button--danger" onclick="clearTokens()">Очистити токени</button>
+      </div>
+    </section>
+
+    <section id="register" class="panel card">
+      <div class="card__title">
+        <span class="badge">1</span>
+        <h2>Реєстрація</h2>
+      </div>
+      <label>ПІБ<input id="regName" value="Ященко Кирило" /></label>
+      <label>Email<input id="regEmail" value="kyrylo@example.com" /></label>
+      <label>Пароль<input id="regPassword" type="password" value="User12345" /></label>
+      <label>Підтвердження пароля<input id="regConfirm" type="password" value="User12345" /></label>
+      <label>Роль
+        <select id="regRole">
+          <option value="user">user</option>
+          <option value="admin">admin</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button class="button" onclick="registerUser()">Зареєструватися</button>
+        <button class="button button--secondary" onclick="makeRandomEmail()">Новий email</button>
+      </div>
+    </section>
+
+    <section class="panel card">
+      <div class="card__title">
+        <span class="badge">2</span>
+        <h2>Підтвердження email</h2>
+      </div>
+      <p class="hint">Після реєстрації токен автоматично підставляється у поле нижче.</p>
+      <label>Verification token<input id="verificationToken" placeholder="token" /></label>
+      <button class="button" onclick="verifyEmail()">Підтвердити email</button>
+    </section>
+
+    <section id="login" class="panel card">
+      <div class="card__title">
+        <span class="badge">3</span>
+        <h2>Вхід</h2>
+      </div>
+      <label>Email<input id="loginEmail" value="kyrylo@example.com" /></label>
+      <label>Пароль<input id="loginPassword" type="password" value="User12345" /></label>
+      <div class="actions">
+        <button class="button" onclick="loginUser()">Увійти</button>
+        <button class="button button--secondary" onclick="loginAsAdmin()">Увійти як admin</button>
+      </div>
+      <p class="hint">Admin за seed: admin@mediqueue.local / Admin12345</p>
+    </section>
+
+    <section id="profile" class="panel card">
+      <div class="card__title">
+        <span class="badge">4</span>
+        <h2>Захищений профіль</h2>
+      </div>
+      <div class="actions">
+        <button class="button" onclick="getProfile()">GET /api/profile</button>
+        <button class="button button--secondary" onclick="refreshAccessToken()">Refresh token</button>
+        <button class="button button--danger" onclick="logoutUser()">Logout</button>
+      </div>
+      <label>Нове ПІБ<input id="newFullName" value="Ященко Кирило ІА-33" /></label>
+      <label>Новий email, необов’язково<input id="newEmail" placeholder="new@example.com" /></label>
+      <button class="button" onclick="updateProfile()">Оновити профіль</button>
+    </section>
+
+    <section class="panel card">
+      <div class="card__title">
+        <span class="badge">5</span>
+        <h2>Зміна та відновлення пароля</h2>
+      </div>
+      <label>Старий пароль<input id="oldPassword" type="password" value="User12345" /></label>
+      <label>Новий пароль<input id="newPassword" type="password" value="User123456" /></label>
+      <label>Підтвердження нового пароля<input id="confirmNewPassword" type="password" value="User123456" /></label>
+      <button class="button" onclick="changePassword()">Змінити пароль</button>
+
+      <hr />
+      <label>Email для відновлення<input id="forgotEmail" value="kyrylo@example.com" /></label>
+      <button class="button button--secondary" onclick="forgotPassword()">Сформувати reset token</button>
+      <label>Reset token<input id="resetToken" placeholder="token" /></label>
+      <button class="button button--secondary" onclick="resetPassword()">Скинути пароль</button>
+    </section>
+
+    <section id="admin" class="panel card">
+      <div class="card__title">
+        <span class="badge">6</span>
+        <h2>Адмін-маршрут</h2>
+      </div>
+      <p class="hint">Працює тільки з JWT користувача з роллю <b>admin</b>.</p>
+      <button class="button" onclick="getAdminUsers()">GET /api/admin/users</button>
+    </section>
+
+    <section class="panel card danger-zone">
+      <div class="card__title">
+        <span class="badge">!</span>
+        <h2>Видалення користувача</h2>
+      </div>
+      <p class="hint">Видаляє поточний акаунт за access token. Для демонстрації краще використовувати тестового користувача.</p>
+      <button class="button button--danger" onclick="deleteProfile()">DELETE /api/profile</button>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="output-header">
+        <h2>Відповідь сервера</h2>
+        <button class="button button--secondary" onclick="copyOutput()">Скопіювати JSON</button>
+      </div>
+      <pre id="output">Натисніть будь-яку кнопку, щоб побачити відповідь API.</pre>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">Ященко Кирило, ІА-33 · MediQueue LR3</div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
